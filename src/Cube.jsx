@@ -37,12 +37,6 @@ const Cube = () => {
       shootSound.setVolume(0.5);
     });
 
-    const victorySound = new THREE.Audio(listener);
-    audioLoader.load('/victory.mp3', (buffer) => {
-      victorySound.setBuffer(buffer);
-      victorySound.setVolume(0.8);
-    });
-
     scene.add(cubeGroupRef.current);
     const cubeTex = loader.load('/texture.jpg', (t) => {
       t.colorSpace = THREE.SRGBColorSpace;
@@ -189,17 +183,10 @@ const Cube = () => {
             if (healthRef.current === 0) {
               isOpenRef.current = true;
               
-              if (victorySound.buffer) {
-                if (victorySound.isPlaying) victorySound.stop();
-                victorySound.play();
-              }
-
               setTimeout(() => {
                 healthRef.current = 100;
                 setUiHealth(100);
                 isOpenRef.current = false;
-                
-                if (victorySound.isPlaying) victorySound.stop();
               }, 5000);
             }
           } 
